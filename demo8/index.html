@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balyan Dairy Farm | Fresh & Organic</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #2D5A27; 
+            --accent: #8DB600;  
+            --light: #F9FBF7;   
+            --dark: #2C2C2C;    
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; line-height: 1.6; color: var(--dark); background: var(--light); overflow-x: hidden; }
+
+        /* --- Navigation --- */
+        header { 
+            background: white; padding: 1rem 5%; display: flex; 
+            justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 1000; box-shadow: var(--shadow);
+        }
+        .logo { font-family: 'Playfair Display', serif; color: var(--primary); font-size: 1.5rem; font-weight: bold; }
+        nav { display: flex; align-items: center; }
+        nav a { margin-left: 25px; text-decoration: none; color: var(--dark); font-weight: 600; font-size: 0.9rem; transition: 0.3s; }
+        nav a:hover { color: var(--accent); }
+        .login-btn { 
+            background: var(--primary); color: white !important; 
+            padding: 8px 25px; border-radius: 5px; margin-left: 30px; 
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 85vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&q=80&w=2070') center/cover;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; color: white; padding: 20px;
+        }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 4rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.2rem; margin-bottom: 2rem; max-width: 600px; }
+        .btn { padding: 12px 30px; border-radius: 30px; text-decoration: none; font-weight: 600; transition: 0.3s; margin: 10px; display: inline-block; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-outline { border: 2px solid white; color: white; }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+
+        /* --- Sections General --- */
+        .section { padding: 80px 10%; text-align: center; }
+        h2 { font-family: 'Playfair Display', serif; font-size: 2.8rem; color: var(--primary); margin-bottom: 15px; }
+
+        /* --- Sliding Gallery --- */
+        .slider-container { width: 100%; overflow: hidden; padding: 40px 0; position: relative; background: #fff; }
+        .slider-track { 
+            display: flex; 
+            width: calc(320px * 10); /* Adjust based on total slides */
+            animation: scroll 25s linear infinite; 
+        }
+        .slide { width: 300px; height: 220px; margin: 0 10px; flex-shrink: 0; }
+        .slide img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; box-shadow: var(--shadow); }
+        
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-320px * 5)); } /* Moves to the left */
+        }
+        .slider-track:hover { animation-play-state: paused; }
+
+        /* --- Products Grid --- */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; }
+        .card { background: white; padding: 25px; border-radius: 15px; box-shadow: var(--shadow); transition: 0.3s; border: 1px solid #eee; }
+        .card:hover { transform: translateY(-10px); }
+        .card img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 15px; }
+        .whatsapp-btn { color: #25D366; font-weight: bold; text-decoration: none; display: block; margin-top: 15px; font-size: 0.9rem; }
+
+        /* --- Floating Action Buttons --- */
+        .fab-container { position: fixed; bottom: 25px; right: 25px; z-index: 1001; }
+        .fab { 
+            width: 55px; height: 55px; background: #25D366; color: white; border-radius: 50%; 
+            display: flex; justify-content: center; align-items: center; font-size: 24px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3); text-decoration: none; margin-top: 10px; transition: 0.3s;
+        }
+        .fab.insta { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%,#d6249f 60%,#285AEB 90%); }
+        .fab:hover { transform: scale(1.1); }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav a:not(.login-btn) { display: none; }
+            .section { padding: 60px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">🌿 BALYAN DAIRY FARM</div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#products">Products</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact</a>
+            <a href="admin/index.html" class="login-btn">Official Login</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Fresh Milk, Pure Quality</h1>
+        <p>Directly from our farm to your family table. 100% Organic, 100% Fresh.</p>
+        <div>
+            <a href="#products" class="btn btn-primary">Order Now</a>
+            <a href="#contact" class="btn btn-outline">Contact Us</a>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <h2>Our Farm's Story</h2>
+        <p style="max-width: 800px; margin: 0 auto; color: #666;">
+            Founded with a vision to provide unadulterated dairy, our farm uses traditional Vedic practices. 
+            We prioritize the health of our cows and the purity of our milk above all else.
+        </p>
+    </section>
+
+    <section id="gallery" class="section" style="background: #fff;">
+        <h2>Farm Gallery</h2>
+        <p>Take a look at our happy cows and hygienic process</p>
+        
+        <div class="slider-container">
+            <div class="slider-track">
+                <div class="slide"><img src="gallery/photo1.jpg" alt="Farm Photo 1"></div>
+                <div class="slide"><img src="gallery/photo2.jpg" alt="Farm Photo 2"></div>
+                <div class="slide"><img src="gallery/photo3.jpg" alt="Farm Photo 3"></div>
+                
+                <div class="slide"><img src="gallery/photo1.jpg" alt="Farm Photo 1"></div>
+                <div class="slide"><img src="gallery/photo2.jpg" alt="Farm Photo 2"></div>
+                <div class="slide"><img src="gallery/photo3.jpg" alt="Farm Photo 3"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="section" style="background: #edf2ed;">
+        <h2>Our Pure Products</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1563636619-e9107da5a76a?auto=format&fit=crop&q=80&w=500" alt="Milk">
+                <h3>Fresh Cow Milk</h3>
+                <p>Pure A2 quality milk, rich in cream and nutrients.</p>
+                <a href="https://wa.me/yournumber?text=Hello! I want to order Fresh Milk" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&q=80&w=500" alt="Ghee">
+                <h3>Vedic Ghee</h3>
+                <p>Hand-churned Bilona ghee with a rich aroma.</p>
+                <a href="#" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1628088062854-d1870b4553da?auto=format&fit=crop&q=80&w=500" alt="Paneer">
+                <h3>Fresh Paneer</h3>
+                <p>Made fresh daily. No preservatives, just pure milk.</p>
+                <a href="#" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="fab-container">
+        <a href="https://wa.me/yournumber" class="fab" title="WhatsApp Us"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://instagram.com/yourprofile" class="fab insta" title="Follow Us"><i class="fab fa-instagram"></i></a>
+    </div>
+
+    <footer style="background: var(--dark); color: white; padding: 50px 10%; text-align: center;">
+        <h3 class="logo" style="color: white; margin-bottom: 20px;">🌿 BALYAN DAIRY FARM</h3>
+        <p>123 Organic Way, Dairy Valley, India</p>
+        <p>Email: contact@yourfarm.com | Phone: +91 90500 63002</p>
+        <div style="margin-top: 20px; font-size: 0.8rem; opacity: 0.6;">
+            &copy; 2026 Balyan Dairy Farm. All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
